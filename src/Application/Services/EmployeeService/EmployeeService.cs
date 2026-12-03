@@ -31,7 +31,6 @@ public class EmployeeService : IEmployeeService
         };
 
         var createdEmployee = await _employeeRepository.CreateAsync(employee, cancellationToken);
-
         return MapToResponse(createdEmployee);
     }
 
