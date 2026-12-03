@@ -7,6 +7,7 @@ namespace Application.Services.EmployeeService;
 public class EmployeeService : IEmployeeService
 {
     private readonly IEmployeeRepository _employeeRepository;
+
     public EmployeeService(IEmployeeRepository employeeRepository)
     {
         _employeeRepository = employeeRepository;
@@ -22,6 +23,7 @@ public class EmployeeService : IEmployeeService
             Id = Guid.NewGuid(),
             FirstName = request.FirstName,
             LastName = request.LastName,
+            MiddleName = request.MiddleName,
             Email = request.Email,
             Department = request.Department,
             Salary = request.Salary,
@@ -65,6 +67,7 @@ public class EmployeeService : IEmployeeService
 
         employee.FirstName = request.FirstName;
         employee.LastName = request.LastName;
+        employee.MiddleName = request.MiddleName;
         employee.Email = request.Email;
         employee.Department = request.Department;
         employee.Salary = request.Salary;
@@ -92,6 +95,7 @@ public class EmployeeService : IEmployeeService
         {
             Id = employee.Id,
             FirstName = employee.FirstName,
+            MiddleName = employee.MiddleName,
             LastName = employee.LastName,
             Email = employee.Email,
             Department = employee.Department,
