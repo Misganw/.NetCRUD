@@ -10,4 +10,8 @@ public class Employee
     public string Department { get; set; } = string.Empty;
     public decimal Salary { get; set; }
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+
+    // Foreign key to Users (nullable so existing employee rows stay valid)
+    public Guid? UserId { get; set; }
+    public User? User { get; set; }
 }

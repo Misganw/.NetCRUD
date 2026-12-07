@@ -1,6 +1,8 @@
 using Application.Interfaces.EmployeeInterface;
+using Application.Interfaces.UserInterface;
 using Infrastructure.Persistence;
 using Infrastructure.Repositories.EmployeeRepository;
+using Infrastructure.Repositories.UserRepository;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,6 +21,7 @@ public static class DependencyInjection
         services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
 
         return services;
     }
